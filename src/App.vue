@@ -1,11 +1,22 @@
-<script setup></script>
+<script setup>
+import { ref } from 'vue';
+import ChildComponent from "./childcomponent.vue"
+const message = ref("Hello")
+
+const handleMessage = (newMessage) => {
+  message.value = newMessage;
+};
+
+const sharedMessage = ref('');
+</script>
+
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <ChildComponent @updateMessage="handleMessage" />
+  <p>Bericht van kindcomponent: {{ message }}</p>
+
+  <ChildComponent v-model="sharedMessage" />
+  <p>Huidig bericht: {{ sharedMessage }}</p>
 </template>
 
 <style scoped></style>
